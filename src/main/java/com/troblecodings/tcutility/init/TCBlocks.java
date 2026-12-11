@@ -233,7 +233,6 @@ public final class TCBlocks {
                         garageDoor.setRegistryName(
                                 new ResourceLocation(TCUtilityMain.MODID, registryName));
                         garageDoor.setUnlocalizedName(registryName);
-                        System.out.println(registryName);
                         blocksToRegister.add(garageDoor);
                         final TCGarageGate garageGate = new TCGarageGate(blockInfo);
                         garageGate.setRegistryName(
