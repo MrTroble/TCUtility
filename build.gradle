@@ -73,16 +73,14 @@ reobf {
     shadowJar {}
 }
 
-tasks.named("build") {
-    dependsOn("reobfShadowJar")
-}
+def releaseJar = file("$buildDir/libs/${project.mod_name}-${project.minecraft_version}-${project.mod_version}.jar")
 
 tasks.register("publishCurseforge", net.darkhax.curseforgegradle.TaskPublishCurseForge) {
     def key = System.getenv("CURSETOKEN")
     if (key == null)
         key = 'dev'
     apiToken = key
-    def mainFile = upload(project.curseforge_project_id, reobfShadowJar)
+    def mainFile = upload(project.curseforge_project_id, releaseJar)
     mainFile.changelog = file("changelog.md").text
     mainFile.changelogType = 'markdown'
     mainFile.releaseType = 'release'
@@ -99,7 +97,7 @@ modrinth {
     versionNumber = project.version
     versionName = "${project.mod_name} ${project.version}"
 
-    uploadFile = reobfShadowJar
+    uploadFile = releaseJar
 
     gameVersions = [project.minecraft_version]
     loaders = [project.loader]
@@ -108,5 +106,6 @@ modrinth {
 }
 
 tasks.register("publishModrinth") {
+    dependsOn("reobfShadowJar")
     dependsOn("modrinth")
 }
