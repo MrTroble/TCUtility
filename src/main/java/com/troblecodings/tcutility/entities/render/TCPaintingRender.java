@@ -57,8 +57,6 @@ public class TCPaintingRender extends Render<TCPaintingEntity> {
         GlStateManager.disableBlend();
         GlStateManager.disableRescaleNormal();
         GlStateManager.popMatrix();
-
-        super.doRender(entity, x, y, z, entityYaw, partialTicks);
     }
 
 }

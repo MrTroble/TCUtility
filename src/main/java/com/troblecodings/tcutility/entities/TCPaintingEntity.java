@@ -49,7 +49,6 @@ public class TCPaintingEntity extends EntityHanging implements IEntityAdditional
 
     @Override
     protected void entityInit() {
-        super.entityInit();
         this.dataManager.register(PAINTING_ID, "");
     }
 
@@ -83,8 +82,6 @@ public class TCPaintingEntity extends EntityHanging implements IEntityAdditional
 
     @Override
     public void notifyDataManagerChange(final DataParameter<?> key) {
-        super.notifyDataManagerChange(key);
-
         if (PAINTING_ID.equals(key)) {
             updateBoundingBoxIfReady();
         }

@@ -30,18 +30,9 @@ public class TCPaintingItem extends Item {
         TCPaintingEntity entity = new TCPaintingEntity(world, hangingPos, facing, paintingId);
         if (!entity.canPlacePainting())
             return EnumActionResult.FAIL;
-        if (!world.isRemote) {
-            if (world.spawnEntity(entity)) {
-                if (!player.capabilities.isCreativeMode) {
-                    stack.shrink(1);
-                }
-            }
+        if (!world.isRemote && world.spawnEntity(entity) && !player.capabilities.isCreativeMode) {
+            stack.shrink(1);
         }
-
-        System.out.println("Clicked pos: " + pos);
-        System.out.println("Hanging pos: " + entity.getHangingPosition());
-        System.out.println("Entity pos: " + entity.getPositionVector());
-        System.out.println("Bounding box: " + entity.getEntityBoundingBox());
         return EnumActionResult.SUCCESS;
     }
 
