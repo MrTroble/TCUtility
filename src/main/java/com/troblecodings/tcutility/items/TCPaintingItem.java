@@ -25,9 +25,9 @@ public class TCPaintingItem extends Item {
             final float hitY, final float hitZ) {
         if (facing.getAxis().equals(EnumFacing.Axis.Y))
             return EnumActionResult.FAIL;
-        ItemStack stack = player.getHeldItem(hand);
-        BlockPos hangingPos = pos.offset(facing);
-        TCPaintingEntity entity = new TCPaintingEntity(world, hangingPos, facing, paintingId);
+        final ItemStack stack = player.getHeldItem(hand);
+        final BlockPos hangingPos = pos.offset(facing);
+        final TCPaintingEntity entity = new TCPaintingEntity(world, hangingPos, facing, paintingId);
         if (!entity.canPlacePainting())
             return EnumActionResult.FAIL;
         if (!world.isRemote && world.spawnEntity(entity) && !player.capabilities.isCreativeMode) {

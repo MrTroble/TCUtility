@@ -119,19 +119,19 @@ public class TCPaintingEntity extends EntityHanging implements IEntityAdditional
     }
 
     public boolean canPlacePainting() {
-        PaintingProperties properties = getPaintingProperties();
-        int width = properties.getWidth();
-        int height = properties.getHeight();
-        int startX = -width;
-        int startY = -height;
-        EnumFacing facing = this.facingDirection;
-        EnumFacing right = facing.rotateY();
-        EnumFacing supportDirection = facing.getOpposite();
+        final PaintingProperties properties = getPaintingProperties();
+        final int width = properties.getWidth();
+        final int height = properties.getHeight();
+        final int startX = -width;
+        final int startY = -height;
+        final EnumFacing facing = this.facingDirection;
+        final EnumFacing right = facing.rotateY();
+        final EnumFacing supportDirection = facing.getOpposite();
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                BlockPos supportPos = this.hangingPosition.offset(right, startX + x).up(startY + y)
-                        .offset(supportDirection);
-                IBlockState state = world.getBlockState(supportPos);
+                final BlockPos supportPos = this.hangingPosition.offset(right, startX + x)
+                        .up(startY + y).offset(supportDirection);
+                final IBlockState state = world.getBlockState(supportPos);
                 if (!state.isSideSolid(world, supportPos, facing))
                     return false;
             }
