@@ -3,6 +3,7 @@ package com.troblecodings.tcutility.entities;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.troblecodings.tcutility.utils.PaintingOffsetHelper;
 import com.troblecodings.tcutility.utils.PaintingProperties;
 
 import io.netty.buffer.ByteBuf;
@@ -58,6 +59,10 @@ public class TCPaintingEntity extends EntityHanging implements IEntityAdditional
 
     public PaintingProperties getPaintingProperties() {
         return PAINTINGS.get(getPaintingId());
+    }
+
+    public static PaintingProperties getPaintingProperties(final String id) {
+        return PAINTINGS.get(id);
     }
 
     public static void setItem(final String id, final Item item) {
@@ -122,17 +127,27 @@ public class TCPaintingEntity extends EntityHanging implements IEntityAdditional
         final PaintingProperties properties = getPaintingProperties();
         final int width = properties.getWidth();
         final int height = properties.getHeight();
-        final int startX = -width;
-        final int startY = -height;
+
         final EnumFacing facing = this.facingDirection;
         final EnumFacing right = facing.rotateY();
         final EnumFacing supportDirection = facing.getOpposite();
+        final int widthOffset = PaintingOffsetHelper.getWidthOffset(properties, facing);
+        final int heightOffset = PaintingOffsetHelper.getHeightOffset(properties);
+
+        final BlockPos originPos =
+                getHangingPosition().offset(right, widthOffset).down(heightOffset);
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                final BlockPos supportPos = this.hangingPosition.offset(right, startX + x)
-                        .up(startY + y).offset(supportDirection);
-                final IBlockState state = world.getBlockState(supportPos);
-                if (!state.isSideSolid(world, supportPos, facing))
+                final BlockPos entityPos = originPos.offset(right, -x).up(y);
+                final IBlockState entityState = world.getBlockState(entityPos);
+                if (!(entityState.getBlock().isReplaceable(world, entityPos)
+                        || properties.canPlaceInBlock()))
+                    return false;
+
+                final BlockPos supportPos = entityPos.offset(supportDirection);
+                final IBlockState supportState = world.getBlockState(supportPos);
+                if (!supportState.isSideSolid(world, supportPos, facing)
+                        && properties.needSolidSurface())
                     return false;
             }
         }

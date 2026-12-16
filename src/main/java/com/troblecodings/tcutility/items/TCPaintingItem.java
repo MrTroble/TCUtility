@@ -1,6 +1,8 @@
 package com.troblecodings.tcutility.items;
 
 import com.troblecodings.tcutility.entities.TCPaintingEntity;
+import com.troblecodings.tcutility.utils.PaintingOffsetHelper;
+import com.troblecodings.tcutility.utils.PaintingProperties;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -26,8 +28,15 @@ public class TCPaintingItem extends Item {
         if (facing.getAxis().equals(EnumFacing.Axis.Y))
             return EnumActionResult.FAIL;
         final ItemStack stack = player.getHeldItem(hand);
-        final BlockPos hangingPos = pos.offset(facing);
+        final PaintingProperties properties = TCPaintingEntity.getPaintingProperties(paintingId);
+        final EnumFacing right = facing.rotateY();
+        final int widthOffset = PaintingOffsetHelper.getWidthOffset(properties, facing);
+        final int heightOffset = PaintingOffsetHelper.getHeightOffset(properties);
+
+        final BlockPos originPos = pos.offset(facing);
+        final BlockPos hangingPos = originPos.offset(right, -widthOffset).up(heightOffset);
         final TCPaintingEntity entity = new TCPaintingEntity(world, hangingPos, facing, paintingId);
+
         if (!entity.canPlacePainting())
             return EnumActionResult.FAIL;
         if (!world.isRemote && world.spawnEntity(entity) && !player.capabilities.isCreativeMode) {
