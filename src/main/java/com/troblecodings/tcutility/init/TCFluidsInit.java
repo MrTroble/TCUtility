@@ -26,10 +26,18 @@ import net.minecraftforge.registries.IForgeRegistry;
 
 public final class TCFluidsInit {
 
+    private static ArrayList<Block> blocksToRegister = new ArrayList<>();
+
     private TCFluidsInit() {
     }
 
-    public static ArrayList<Block> blocksToRegister = new ArrayList<>();
+    public static void init() {
+        initJsonFiles();
+    }
+
+    public static ArrayList<Block> getBlocks() {
+        return blocksToRegister;
+    }
 
     @SubscribeEvent
     public static void registerBlock(final RegistryEvent.Register<Block> event) {
@@ -47,7 +55,7 @@ public final class TCFluidsInit {
         });
     }
 
-    public static void initJsonFiles() {
+    private static void initJsonFiles() {
         final Map<String, FluidProperties> fluids = getFromJson("fluiddefinitions");
 
         for (final Entry<String, FluidProperties> fluidsEntry : fluids.entrySet()) {
@@ -62,9 +70,7 @@ public final class TCFluidsInit {
                     new ResourceLocation(TCUtilityMain.MODID, "blocks/" + objectname + "_flow"),
                     fluidInfo);
 
-            
             FluidRegistry.registerFluid(fluid);
-            
 
             FluidRegistry.addBucketForFluid(fluid);
 

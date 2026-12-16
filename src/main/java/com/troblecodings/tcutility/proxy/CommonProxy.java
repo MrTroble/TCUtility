@@ -13,11 +13,9 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 public class CommonProxy {
 
     public void preinit(final FMLPreInitializationEvent event) {
-        TCFluidsInit.initJsonFiles();
-        TCItems.init();
+        TCFluidsInit.init();
         TCBlocks.init();
-        TCBlocks.initJsonFiles();
-        TCItems.initJsonFiles();
+        TCItems.init();
         TCEntities.init();
 
         MinecraftForge.EVENT_BUS.register(TCItems.class);

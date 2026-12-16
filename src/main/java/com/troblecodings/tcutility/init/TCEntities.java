@@ -22,10 +22,10 @@ import net.minecraftforge.fml.common.registry.EntityEntryBuilder;
 
 public final class TCEntities {
 
+    private static List<EntityEntry> entitiesToRegister = new ArrayList<>();
+
     private TCEntities() {
     }
-
-    private static List<EntityEntry> entitiesToRegister = new ArrayList<>();
 
     public static void init() {
         entitiesToRegister.clear();
@@ -55,7 +55,7 @@ public final class TCEntities {
         return properties;
     }
 
-    public static void initPaintings() {
+    private static void initPaintings() {
         entitiesToRegister
                 .add(EntityEntryBuilder.create().entity(TCPaintingEntity.class)
                         .id(new ResourceLocation(TCUtilityMain.MODID, "painting"),
@@ -68,7 +68,7 @@ public final class TCEntities {
             final PaintingProperties properties = entry.getValue();
             if (properties.getWidth() <= 0 || properties.getHeight() <= 0
                     || properties.getTexture() == null) {
-                TCUtilityMain.LOG.error("Invalid painting size: " + paintingName);
+                TCUtilityMain.LOG.error("Invalid painting properties: " + paintingName);
                 continue;
             }
             TCPaintingEntity.registerPainting(paintingName, properties);
