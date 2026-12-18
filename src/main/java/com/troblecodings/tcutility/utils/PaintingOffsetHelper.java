@@ -4,6 +4,9 @@ import net.minecraft.util.EnumFacing;
 
 public class PaintingOffsetHelper {
 
+    private PaintingOffsetHelper() {
+    }
+
     public static int getWidthOffset(final PaintingProperties properties, final EnumFacing facing) {
         final int width = properties.getWidth();
         int widthOffset = (width - 1) / 2;
