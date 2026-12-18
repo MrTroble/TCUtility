@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.4.0-Feature]
+
+* feat: added custom painting possibility
+* ref: update buildscript
+
 ## [1.3.0-Feature]
 
 * feat: added custom fluids

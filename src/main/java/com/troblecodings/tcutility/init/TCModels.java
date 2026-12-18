@@ -1,7 +1,10 @@
 package com.troblecodings.tcutility.init;
 
+import java.util.ArrayList;
+
 import com.troblecodings.tcutility.fluids.FluidStateMapper;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.block.model.ModelBakery;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -22,22 +25,24 @@ public final class TCModels {
 
     @SubscribeEvent
     public static void register(final ModelRegistryEvent event) {
-        for (int i = 0; i < TCBlocks.blocksToRegister.size(); i++) {
-            if (!TCBlocks.blocksToRegister.get(i).toString().contains("door")) {
-                registerModel(Item.getItemFromBlock(TCBlocks.blocksToRegister.get(i)));
+        ArrayList<Block> blocks = TCBlocks.getBlocks();
+        for (int i = 0; i < blocks.size(); i++) {
+            if (!blocks.get(i).toString().contains("door")) {
+                registerModel(Item.getItemFromBlock(blocks.get(i)));
             }
         }
 
-        for (int k = 0; k < TCItems.itemsToRegister.size(); k++) {
-            registerModel(TCItems.itemsToRegister.get(k));
+        ArrayList<Item> items = TCItems.getItems();
+        for (int k = 0; k < items.size(); k++) {
+            registerModel(items.get(k));
         }
     }
 
-    @SubscribeEvent
     @SuppressWarnings("deprecation")
+    @SubscribeEvent
     public static void registerBlockColor(final ColorHandlerEvent.Block event) {
         final BlockColors colors = event.getBlockColors();
-        TCBlocks.blocksToRegister.forEach(block -> {
+        TCBlocks.getBlocks().forEach(block -> {
 
             if (block.getMaterial(block.getDefaultState()).equals(Material.GRASS)) {
                 colors.registerBlockColorHandler((state, worldIn, pos, tintIndex) -> {
@@ -53,7 +58,7 @@ public final class TCModels {
     @SubscribeEvent
     public static void registerItemColor(final ColorHandlerEvent.Item event) {
         final ItemColors colors = event.getItemColors();
-        TCBlocks.blocksToRegister.forEach(block -> {
+        TCBlocks.getBlocks().forEach(block -> {
 
             if (block.getMaterial(block.getDefaultState()).equals(Material.GRASS)) {
                 colors.registerItemColorHandler((stack, tintIndex) -> 0xFF5E7A39, block);
@@ -68,7 +73,7 @@ public final class TCModels {
 
     @SubscribeEvent
     public static void registerFluidModel(final ModelRegistryEvent event) {
-        TCFluidsInit.blocksToRegister.forEach(block -> {
+        TCFluidsInit.getBlocks().forEach(block -> {
             String name = ((BlockFluidBase) block).getFluid().getName();
             FluidStateMapper mapper = new FluidStateMapper(name);
 

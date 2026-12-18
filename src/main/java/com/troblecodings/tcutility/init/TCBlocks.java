@@ -1,7 +1,5 @@
 package com.troblecodings.tcutility.init;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -36,10 +34,8 @@ import com.troblecodings.tcutility.utils.BlockCreateInfo;
 import com.troblecodings.tcutility.utils.BlockProperties;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -50,37 +46,14 @@ public final class TCBlocks {
     private TCBlocks() {
     }
 
-    public static ArrayList<Block> blocksToRegister = new ArrayList<>();
+    private static ArrayList<Block> blocksToRegister = new ArrayList<>();
 
     public static void init() {
-        final Field[] fields = TCBlocks.class.getFields();
-        for (final Field field : fields) {
-            final int modifiers = field.getModifiers();
-            if (Modifier.isStatic(modifiers) && Modifier.isFinal(modifiers)
-                    && Modifier.isPublic(modifiers)) {
-                final String name = field.getName().toLowerCase();
-                try {
-                    final Block block = (Block) field.get(null);
-                    block.setRegistryName(new ResourceLocation(TCUtilityMain.MODID, name));
-                    block.setUnlocalizedName(name);
-                    blocksToRegister.add(block);
-                    if (block instanceof ITileEntityProvider) {
-                        final ITileEntityProvider provider = (ITileEntityProvider) block;
-                        try {
-                            final Class<? extends TileEntity> tileclass =
-                                    provider.createNewTileEntity(null, 0).getClass();
-                            TileEntity.register(tileclass.getSimpleName().toLowerCase(), tileclass);
-                        } catch (final NullPointerException ex) {
-                            TCUtilityMain.LOG.trace(
-                                    "All tileentity provide need to call back a default entity if the world is null!",
-                                    ex);
-                        }
-                    }
-                } catch (IllegalArgumentException | IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
+        initJsonFiles();
+    }
+
+    public static ArrayList<Block> getBlocks() {
+        return blocksToRegister;
     }
 
     @SubscribeEvent
@@ -99,7 +72,7 @@ public final class TCBlocks {
         });
     }
 
-    public static void initJsonFiles() {
+    private static void initJsonFiles() {
         final Map<String, BlockProperties> blocks = getFromJson("blockdefinitions");
 
         for (final Entry<String, BlockProperties> blocksEntry : blocks.entrySet()) {
@@ -146,7 +119,7 @@ public final class TCBlocks {
                         slabitem.setRegistryName(
                                 new ResourceLocation(TCUtilityMain.MODID, "slab_" + objectname));
                         slabitem.setUnlocalizedName("slab_" + objectname);
-                        TCItems.itemsToRegister.add(slabitem);
+                        TCItems.getItems().add(slabitem);
                         break;
                     case FENCE:
                         final TCFence fence = new TCFence(blockInfo);
@@ -200,7 +173,7 @@ public final class TCBlocks {
                         dooritem.setRegistryName(
                                 new ResourceLocation(TCUtilityMain.MODID, "door_" + objectname));
                         dooritem.setUnlocalizedName("door_" + objectname);
-                        TCItems.itemsToRegister.add(dooritem);
+                        TCItems.getItems().add(dooritem);
                         break;
                     case BIGDOOR:
                         final TCBigDoor bigdoor = new TCBigDoor(blockInfo);
@@ -212,7 +185,7 @@ public final class TCBlocks {
                         bigdooritem.setRegistryName(
                                 new ResourceLocation(TCUtilityMain.MODID, "bigdoor_" + objectname));
                         bigdooritem.setUnlocalizedName("bigdoor_" + objectname);
-                        TCItems.itemsToRegister.add(bigdooritem);
+                        TCItems.getItems().add(bigdooritem);
                         break;
                     case HANGING:
                         final TCHanging hanging = new TCHanging(blockInfo);
@@ -233,7 +206,6 @@ public final class TCBlocks {
                         garageDoor.setRegistryName(
                                 new ResourceLocation(TCUtilityMain.MODID, registryName));
                         garageDoor.setUnlocalizedName(registryName);
-                        System.out.println(registryName);
                         blocksToRegister.add(garageDoor);
                         final TCGarageGate garageGate = new TCGarageGate(blockInfo);
                         garageGate.setRegistryName(
@@ -264,4 +236,5 @@ public final class TCBlocks {
         }
         return properties;
     }
+
 }

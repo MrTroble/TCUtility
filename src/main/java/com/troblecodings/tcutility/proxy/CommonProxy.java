@@ -1,6 +1,7 @@
 package com.troblecodings.tcutility.proxy;
 
 import com.troblecodings.tcutility.init.TCBlocks;
+import com.troblecodings.tcutility.init.TCEntities;
 import com.troblecodings.tcutility.init.TCFluidsInit;
 import com.troblecodings.tcutility.init.TCItems;
 
@@ -12,15 +13,15 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 public class CommonProxy {
 
     public void preinit(final FMLPreInitializationEvent event) {
-        TCFluidsInit.initJsonFiles();
-        TCItems.init();
+        TCFluidsInit.init();
         TCBlocks.init();
-        TCBlocks.initJsonFiles();
-        TCItems.initJsonFiles();
+        TCItems.init();
+        TCEntities.init();
 
         MinecraftForge.EVENT_BUS.register(TCItems.class);
         MinecraftForge.EVENT_BUS.register(TCBlocks.class);
         MinecraftForge.EVENT_BUS.register(TCFluidsInit.class);
+        MinecraftForge.EVENT_BUS.register(TCEntities.class);
     }
 
     public void init(final FMLInitializationEvent event) {
