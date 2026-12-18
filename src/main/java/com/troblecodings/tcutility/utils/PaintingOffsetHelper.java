@@ -2,7 +2,7 @@ package com.troblecodings.tcutility.utils;
 
 import net.minecraft.util.EnumFacing;
 
-public class PaintingOffsetHelper {
+public final class PaintingOffsetHelper {
 
     private PaintingOffsetHelper() {
     }
